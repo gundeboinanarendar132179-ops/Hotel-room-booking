@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+    <style>
+        /* General Setup and Optimization */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        /* Navigation Styling (Main Menu) */
+        nav {
+            background-color: #333;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            /* Smooth Animation/Transition */
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        nav ul li a:hover {
+            background-color: #575757;
+            border-radius: 4px;
+            transform: translateY(-2px); /* Subtle lift effect */
+        }
+        /* Page Content Styling */
+        .page-content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            /* Smooth Animation/Transition for content loading */
+            transition: opacity 0.5s ease;
+            opacity: 0; /* Starts hidden, JavaScript makes it visible */
+            display: none;
+        }
+        .page-content.active {
+            opacity: 1;
+            display: block;
+        }
+        /* Room Card Styling */
+        .room-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            /* Grid for room layout */
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+        }
+        .room-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            object-fit: cover;
+            max-height: 200px;
+        }
+        .room-card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .room-card .price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #28a745; /* Green for price */
+        }
+        .room-card button {
+            background-color: #ffc107; /* Yellow for cart */
+            color: #333;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .room-card button:hover {
+            background-color: #e0a800;
+        }
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+            <li><a href="#" onclick="showPage('rooms')">Rooms & Booking</a></li>
+            <li><a href="#" onclick="showPage('book-table')">Book a Table</a></li>
+            <li><a href="#" onclick="showPage('cart')">Cart (0)</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            <li><a href="#" onclick="showPage('about')">About Us</a></li>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+            <li><a href="#" onclick="showPage('admin')">Admin Page</a></li>
+        </ul>
+    </nav>
+
+    <div id="login-page" class="page-content active">
+        <h2>🔑 User Login</h2>
+        <form onsubmit="event.preventDefault(); alert('Login Attempted! (Requires Backend)'); showPage('dashboard');">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" style="background-color: #007bff; color: white;">Log In</button>
+        </form>
+    </div>
+
+    <div id="admin-page" class="page-content">
+        <h2>⚙️ Admin Control Panel (Simulated)</h2>
+        <p>This page would typically require login and is used for managing room inventory, bookings, and user accounts.</p>
+        <ul>
+            <li>Manage Room Types</li>
+            <li>View New Bookings</li>
+            <li>User Management</li>
+        </ul>
+        <p style="color: rgba(9, 211, 42, 0.759);">**Note:** Full admin functionality requires a backend server and database.</p>
+    </div>
+
+    <div id="about-page" class="page-content">
+        <h2>🏨 About Our Hotel</h2>
+        <p>Welcome to our luxurious hotel! We are dedicated to providing the best experience for our guests.</p>
+        <p>Established in 2023, our commitment to hospitality is unmatched.</p>
+        <div style="text-align: center; margin-top: 20px;">
+            <img src="https://i.pinimg.com/originals/46/a7/26/46a7264bf253245ab1b07b0104320cfd.jpg" alt="Hotel Exterior" style="max-width: 80%; border-radius: 8px;">
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page-content">
+        <h2>📊 User Dashboard</h2>
+        <p>Welcome back, Guest! (Logged in user name would appear here)</p>
+        <h3>Quick Stats</h3>
+        <p><strong>Upcoming Bookings:</strong> 1</p>
+        <p><strong>Cart Items:</strong> <span id="cart-count-display">0</span></p>
+        <button onclick="showPage('rooms')" style="background-color: #28a745; color: white;">Book a New Room</button>
+    </div>
+
+    <div id="contact-page" class="page-content">
+        <h2>📞 Contact Us</h2>
+        <form onsubmit="event.preventDefault(); alert('Message Sent! (Requires Backend)');">
+            <div class="form-group">
+                <label for="c-name">Name:</label>
+                <input type="text" id="c-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="c-email">Email:</label>
+                <input type="email" id="c-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="c-message">Message:</label>
+                <textarea id="c-message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" style="background-color: #17a2b8; color: white;">Send Message</button>
+        </form>
+    </div>
+
+    <div id="rooms-page" class="page-content">
+        <h2>🛏️ Different Types of Rooms</h2>
+        
+        <div class="room-card">
+            <div>
+                <img src="https://tse2.mm.bing.net/th/id/OIP.2i0Z7ir00DSshrd3KOp5gwHaE8?cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Standard Single Room">
+            </div>
+            <div>
+                <h3>Standard Single Room</h3>
+                <p>A comfortable room perfect for solo travelers. Includes a single bed, attached bath, and Wi-Fi.</p>
+                <p class="price">Price: ₹ 3,500/night</p>
+                <button onclick="addToCart('Standard Single Room', 3500)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <div>
+                <img src="https://tse4.mm.bing.net/th/id/OIP.ySIAJgQmMfOpwppZeEVnqgHaFj?cb=ucfimgc2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Deluxe Double Room">
+            </div>
+            <div>
+                <h3>Deluxe Double Room</h3>
+                <p>Spacious accommodation with a queen-sized bed, city view, and complimentary breakfast.</p>
+                <p class="price">Price: ₹ 6,800/night</p>
+                <button onclick="addToCart('Deluxe Double Room', 6800)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <div>
+                <img src="https://www.swissgarden.com/hotel-melaka/wp-content/uploads/sites/4/2019/08/Executive-livingroom.jpg" alt="Executive Suite">
+            </div>
+            <div>
+                <h3>Executive Suite</h3>
+                <p>Luxurious suite with separate living area, king-sized bed, and premium amenities.</p>
+                <p class="price">Price: ₹ 12,500/night</p>
+                <button onclick="addToCart('Executive Suite', 12500)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="book-table-page" class="page-content">
+        <h2>🍽️ Restaurant: Book a Table</h2>
+        <form onsubmit="event.preventDefault(); alert('Table Booking Attempted for: ' + document.getElementById('b-name').value + ' (Requires Backend)');">
+            <div class="form-group">
+                <label for="b-name">Name:</label>
+                <input type="text" id="b-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="b-date">Date:</label>
+                <input type="date" id="b-date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="b-time">Time:</label>
+                <input type="time" id="b-time" name="time" required>
+            </div>
+            <div class="form-group">
+                <label for="b-guests">Number of Guests:</label>
+                <input type="number" id="b-guests" name="guests" min="1" required>
+            </div>
+            <button type="submit" style="background-color: #fd7e14; color: white;">Reserve Table</button>
+        </form>
+    </div>
+
+    <div id="cart-page" class="page-content">
+        <h2>🛒 Your Cart</h2>
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+        <h3>Total: ₹ <span id="cart-total-display">0</span></h3>
+        <button onclick="alert('Checkout Attempted! Total: ₹' + cartTotal + ' (Requires Backend)');" 
+                style="background-color: #007bff; color: white; padding: 10px 20px; font-size: 1.1em; margin-top: 15px;">
+            Proceed to Checkout
+        </button>
+    </div>
+
+    <script>
+        // --- JavaScript for Redirection and Cart Logic (Frontend Simulation) ---
+
+        let currentPage = 'login-page';
+        let cartItems = [];
+        let cartTotal = 0;
+
+        /**
+         * Function to simulate page navigation by showing/hiding content blocks.
+         * @param {string} pageId - The ID of the page to show (e.g., 'dashboard', 'rooms').
+         */
+        function showPage(pageId) {
+            // 1. Hide the current page
+            const currentEl = document.getElementById(currentPage);
+            if (currentEl) {
+                currentEl.classList.remove('active');
+            }
+
+            // 2. Determine the new page ID
+            const newPageId = pageId + '-page';
+            const newEl = document.getElementById(newPageId);
+
+            // 3. Show the new page
+            if (newEl) {
+                // Wait briefly for the fade-out (CSS opacity transition) to finish before changing display
+                setTimeout(() => {
+                    if (currentEl) currentEl.style.display = 'none';
+
+                    newEl.style.display = 'block';
+                    // Trigger reflow to ensure the transition runs smoothly from opacity 0 to 1
+                    void newEl.offsetWidth; 
+                    newEl.classList.add('active');
+                }, 10); // Minimal delay
+
+                currentPage = newPageId;
+            } else {
+                console.error('Page ID not found:', newPageId);
+            }
+        }
+
+        /**
+         * Adds an item (room) to the simulated cart.
+         * @param {string} name - Name of the room.
+         * @param {number} price - Price of the room.
+         */
+        function addToCart(name, price) {
+            cartItems.push({ name: name, price: price });
+            cartTotal += price;
+            updateCartDisplay();
+            alert(name + ' added to cart! Total items: ' + cartItems.length);
+        }
+
+        /**
+         * Updates the cart count in the navigation and the cart page content.
+         */
+        function updateCartDisplay() {
+            // Update cart count in navigation
+            const navCartLink = document.querySelector('nav ul li a[onclick="showPage(\'cart\')"]');
+            if (navCartLink) {
+                navCartLink.innerHTML = `Cart (${cartItems.length})`;
+            }
+
+            // Update cart count in dashboard
+            const dashboardCartDisplay = document.getElementById('cart-count-display');
+            if (dashboardCartDisplay) {
+                dashboardCartDisplay.textContent = cartItems.length;
+            }
+
+            // Update the cart page content
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total-display');
+
+            if (cartItems.length === 0) {
+                cartItemsEl.innerHTML = '<p>Your cart is empty.</p>';
+                cartTotalEl.textContent = '0';
+            } else {
+                let html = '<ul>';
+                cartItems.forEach(item => {
+                    html += `<li>${item.name} - ₹ ${item.price.toLocaleString('en-IN')}</li>`;
+                });
+                html += '</ul>';
+                cartItemsEl.innerHTML = html;
+                cartTotalEl.textContent = cartTotal.toLocaleString('en-IN');
+            }
+        }
+
+        // Initialize the first page and display
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initially, only the login page is visible.
+            // Hide all pages except the default active one.
+            document.querySelectorAll('.page-content').forEach(page => {
+                if (!page.classList.contains('active')) {
+                    page.style.display = 'none';
+                } else {
+                    // Ensure the initial active page also has opacity 1
+                    page.style.opacity = '1';
+                }
+            });
+
+            // Set up initial cart display
+            updateCartDisplay();
+        });
+    </script>
+
+</body>
+</html>
